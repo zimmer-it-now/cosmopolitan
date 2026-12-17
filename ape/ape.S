@@ -1080,10 +1080,11 @@ ape_pe:	.ascin	"PE",4
 	.quad	0			// HeapReserve
 	.quad	0			// HeapCommit
 	.long	0			// LoaderFlags
-	.long	2			// NumberOfDirectoryEntries
+	.long	16			// NumberOfDirectoryEntries
 	.long	0,0			// ExportsDirectory
 	.long	ape_idata		// ImportsDirectory
 	.long	ape_idata_idtsize	// ImportsDirectorySize
+	.zero	14 * 8			// PE directories 2..15 including certificate table (4)
 	.endobj	ape_pe,globl
 	.previous
 
